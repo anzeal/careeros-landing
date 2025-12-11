@@ -1,0 +1,71 @@
+---
+import OptimizedImage from "../../layouts/utilities/OptimizedImage.astro";
+---
+
+<header
+  class="sticky top-0 z-50 bg-white/80 dark:bg-base-950/80 backdrop-blur-xl border-b border-base-200/50 dark:border-base-800/50">
+  <div class="w-full mx-auto px-8 max-w-7xl lg:px-16">
+    <div
+      x-data="{ open: false }"
+      class="relative flex flex-col w-full py-4 mx-auto lg:items-center lg:justify-between lg:flex-row">
+      <div class="flex flex-row items-center justify-between lg:justify-start">
+        <a href="/" class="text-black dark:text-white inline-flex items-center gap-2.5">
+          <OptimizedImage width={32} src="/logo.svg" alt="CareerOS logo" />
+          <span class="text-lg font-semibold tracking-tight">CareerOS</span>
+        </a>
+        <button
+          @click="open = !open"
+          :aria-expanded="open.toString()"
+          aria-controls="main-navigation"
+          aria-label="Toggle navigation menu"
+          class="inline-flex items-center justify-center p-2 text-base-500 dark:text-base-400 hover:text-base-900 dark:hover:text-white focus:outline-none lg:hidden">
+          <svg
+            :class="{'rotate-90': open}"
+            class="w-5 h-5 transition-transform duration-200"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path
+              x-show="!open"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16">
+            </path>
+            <path
+              x-show="open"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12">
+            </path>
+          </svg>
+        </button>
+      </div>
+      <nav
+        :class="{'h-auto': open, 'h-0': !open}"
+        id="main-navigation"
+        class="flex-col items-center flex-grow gap-6 lg:gap-8 flex overflow-hidden lg:flex lg:justify-end lg:h-auto lg:flex-row">
+        <a
+          class="text-sm font-medium text-base-600 dark:text-base-400 hover:text-base-900 dark:hover:text-white transition-colors"
+          href="/#features">
+          Features
+        </a>
+        <a
+          href="/faq"
+          class="text-sm font-medium text-base-600 dark:text-base-400 hover:text-base-900 dark:hover:text-white transition-colors">
+          FAQ
+        </a>
+        <div class="inline-flex items-center gap-3 lg:ml-6">
+         
+          <a
+            href="/signup"
+            class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-accent-600 hover:bg-accent-700 rounded-lg transition-colors">
+           
+            Join Waitlist
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>
